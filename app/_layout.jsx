@@ -4,6 +4,7 @@ import { SplashScreen } from "expo-router";
 import { useEffect } from "react";
 import { AuthProvider } from "../context/auth";
 import "../global.css";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 // Main Root Layout - provides auth context to the entire app
 export default function RootLayout() {
@@ -26,14 +27,16 @@ export default function RootLayout() {
   }
 
   return (
-    <AuthProvider>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="login" />
-        <Stack.Screen name="signup" />
-        <Stack.Screen name="forgot-password" />
-        <Stack.Screen name="(protected)" options={{ headerShown: false }} />
-      </Stack>
-    </AuthProvider>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="signup" />
+          <Stack.Screen name="forgot-password" />
+          <Stack.Screen name="(protected)" options={{ headerShown: false }} />
+        </Stack>
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }

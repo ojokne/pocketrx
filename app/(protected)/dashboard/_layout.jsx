@@ -26,37 +26,51 @@ export default function DashboardLayout() {
         headerShadowVisible: false,
         headerRight: () => (
           <TouchableOpacity onPress={handleLogout} className="mr-4">
-            <Ionicons name="log-out-outline" size={24} color="hsl(200, 70%, 40%)" />
+            <Ionicons
+              name="log-out-outline"
+              size={24}
+              color="hsl(200, 70%, 40%)"
+            />
           </TouchableOpacity>
         ),
+        headerShown:false,
+        tabBarHideOnKeyboard: true,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={24} color={color} />,
+          title: "Welcome",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="home-outline" size={24} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="prescriptions"
         options={{
           title: "Prescriptions",
-          tabBarIcon: ({ color }) => <Ionicons name="medkit-outline" size={24} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="medkit-outline" size={24} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="references"
         options={{
           title: "References",
-          tabBarIcon: ({ color }) => <Ionicons name="book-outline" size={24} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="book-outline" size={24} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: "Profile",
-          tabBarIcon: ({ color }) => <Ionicons name="person-outline" size={24} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="person-outline" size={24} color={color} />
+          ),
         }}
       />
     </Tabs>
