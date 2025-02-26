@@ -8,13 +8,15 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 
 export default function References() {
   return (
     <SafeAreaView className="flex-1 bg-background">
-      <ScrollView className="flex-1 px-4 pt-4">
+      <StatusBar style="dark"/>
+      <ScrollView className="flex-1 px-4 pt-12">
         <View className="mb-6">
-          <Text className="text-2xl font-bold text-primary">References</Text>
+          <Text className="text-3xl font-bold text-primary">References</Text>
           <Text className="text-muted-foreground">
             Practical guides for dispensing medicine
           </Text>

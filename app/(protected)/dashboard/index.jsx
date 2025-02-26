@@ -11,6 +11,7 @@ import { useAuth } from "../../../context/auth";
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -26,6 +27,7 @@ export default function Dashboard() {
 
   return (
     <SafeAreaView className="flex-1 bg-background">
+      <StatusBar style="light" />
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {/* Header with gradient */}
         <LinearGradient
@@ -34,10 +36,10 @@ export default function Dashboard() {
         >
           <View className="flex-row justify-between items-center">
             <View>
-              <Text className="text-white text-xl font-bold mb-1">
+              <Text className="text-white text-3xl font-bold mb-1">
                 {greeting},
               </Text>
-              <Text className="text-white text-2xl font-bold">
+              <Text className="text-white text">
                 {user?.fullName || "Pharmacist"}
               </Text>
             </View>
