@@ -234,7 +234,12 @@ export default function Profile() {
             </View>
 
             <View className="p-4">
-              <TouchableOpacity className="flex-row items-center justify-between py-3.5 border-b border-muted">
+              <TouchableOpacity
+                className="flex-row items-center justify-between py-3.5 border-b border-muted"
+                onPress={() =>
+                  router.push("/account/change-password")
+                }
+              >
                 <View className="flex-row items-center">
                   <View className="bg-primary/5 p-2 rounded-full mr-2">
                     <Ionicons
