@@ -14,6 +14,7 @@ import { Stack, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "../../../context/auth";
+import { StatusBar } from "expo-status-bar";
 
 export default function ChangePassword() {
   const { user } = useAuth();
@@ -89,6 +90,7 @@ export default function ChangePassword() {
 
   return (
     <SafeAreaView className="flex-1 bg-background">
+      <StatusBar style="light"/>
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}

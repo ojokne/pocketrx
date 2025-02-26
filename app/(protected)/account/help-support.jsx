@@ -12,6 +12,7 @@ import {
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
 
 export default function HelpSupport() {
   const router = useRouter();
@@ -73,6 +74,7 @@ export default function HelpSupport() {
 
   return (
     <SafeAreaView className="flex-1 bg-background">
+        <StatusBar style="light"/>
       <ScrollView 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 40 }}

@@ -272,7 +272,10 @@ export default function Profile() {
                 <Ionicons name="chevron-forward" size={20} color="#64748B" />
               </TouchableOpacity>
 
-              <TouchableOpacity className="flex-row items-center justify-between py-3.5 border-b border-muted">
+              <TouchableOpacity
+                className="flex-row items-center justify-between py-3.5 border-b border-muted"
+                onPress={() => router.push("/account/privacy-policy")}
+              >
                 <View className="flex-row items-center">
                   <View className="bg-primary/5 p-2 rounded-full mr-2">
                     <Ionicons
@@ -288,7 +291,10 @@ export default function Profile() {
                 <Ionicons name="chevron-forward" size={20} color="#64748B" />
               </TouchableOpacity>
 
-              <TouchableOpacity className="flex-row items-center justify-between py-3.5">
+              <TouchableOpacity
+                className="flex-row items-center justify-between py-3.5"
+                onPress={() => router.push("/account/about")}
+              >
                 <View className="flex-row items-center">
                   <View className="bg-primary/5 p-2 rounded-full mr-2">
                     <Ionicons
