@@ -10,23 +10,37 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   Image,
+  Alert,
 } from "react-native";
 import { Link, Stack, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
+import { useAuth } from "../context/auth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+  const { login } = useAuth();
 
-  const handleLogin = () => {
-    // Implement your login logic here
-    console.log("Logging in with:", email, password);
-    // Navigate to dashboard or home screen after successful login
-    // router.replace("/dashboard");
+  const handleLogin = async () => {
+    if (email && password) {
+      const userData = {
+        id: "123",
+        email,
+        fullName: "Test User",
+        role: "pharmacist",
+      };
+
+      const success = await login(userData);
+      if (success) {
+        router.replace("/dashboard");
+      }
+    } else {
+      Alert.alert("Error", "Please enter email and password");
+    }
   };
 
   return (
