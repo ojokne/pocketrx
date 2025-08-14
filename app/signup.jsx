@@ -1,0 +1,283 @@
+import React, { useState } from 'react';
+import {
+  View,
+  TextInput,
+  Text,
+  Pressable,
+  StyleSheet,
+  Keyboard,
+  TouchableWithoutFeedback,
+  KeyboardAvoidingView,
+  Platform,
+  Switch,
+} from 'react-native';
+import Colors from '../constants/colors';
+import { AntDesign, Feather } from '@expo/vector-icons';
+import { StatusBar } from 'expo-status-bar';
+import { auth, db } from '@/config/firebase';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { useRouter } from 'expo-router';
+import { doc, setDoc } from 'firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const SignupScreen = ({ onSignup }) => {
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [name, setName] = useState('');
+  const [isPharmacist, setIsPharmacist] = useState(false);
+
+  const handleSignup = async () => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!regex.test(email)) {
+      setError('Invalid email address');
+      return;
+    }
+
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters.');
+      return;
+    }
+
+    if (!name.trim()) {
+      setError('Please enter your full name.');
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const userId = userCredential.user.uid;
+
+      // Save additional user details to Firestore
+      await setDoc(doc(db, 'users', userId), {
+        name,
+        email,
+        isPharmacist,
+        createdAt: new Date().toISOString(),
+      });
+
+      await AsyncStorage.setItem('name', name);
+      await AsyncStorage.setItem('isPharmacist', isPharmacist);
+      await AsyncStorage.setItem('userId', userId);
+
+      setError('');
+      router.replace('/(stack)');
+    } catch (e) {
+      setIsLoading(false);
+      const code = e.code;
+      switch (code) {
+        case 'auth/email-already-in-use':
+          setError('Email is already in use.');
+          break;
+        case 'auth/invalid-email':
+          setError('Invalid email address.');
+          break;
+        case 'auth/operation-not-allowed':
+          setError('Signup is not allowed at this time.');
+          break;
+        case 'auth/weak-password':
+          setError('Password is too weak.');
+          break;
+        case 'auth/network-request-failed':
+          setError('Network error. Check your connection.');
+          break;
+        default:
+          setError('Something went wrong. Please try again.');
+      }
+    }
+  };
+
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <StatusBar style="dark" />
+
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <AntDesign name="adduser" color={Colors.primary} size={60} />
+            <Text style={styles.title} testID="signup-header">
+              Sign Up
+            </Text>
+          </View>
+
+          <Text style={styles.label}>Full Name</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Full Name"
+            value={name}
+            onChangeText={setName}
+            autoCapitalize="words"
+            placeholderTextColor={Colors.textMuted}
+          />
+          <View style={styles.switchContainer}>
+            <Text style={styles.label}>Are you a pharmacist?</Text>
+            <Switch
+              value={isPharmacist}
+              onValueChange={setIsPharmacist}
+              trackColor={{ false: '#767577', true: Colors.primary }}
+              thumbColor={isPharmacist ? '#fff' : '#f4f3f4'}
+              ios_backgroundColor="#3e3e3e"
+            />
+          </View>
+
+          <Text style={styles.label}>Email</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Email"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            testID="email"
+            placeholderTextColor={Colors.textMuted}
+          />
+
+          <Text style={styles.label}>Password</Text>
+          <View style={styles.inputWithIconContainer}>
+            <TextInput
+              style={styles.inputWithIcon}
+              placeholder="Create a password"
+              keyboardType="default"
+              secureTextEntry={!showPassword}
+              value={password}
+              onChangeText={setPassword}
+              autoCapitalize="none"
+              testID="password"
+              placeholderTextColor={Colors.textMuted}
+            />
+            <Pressable
+              testID="togglePassword"
+              onPress={() => setShowPassword((prev) => !prev)}
+              style={styles.showPasswordBtn}>
+              <Feather name={showPassword ? 'eye-off' : 'eye'} color="#888" size={24} />
+            </Pressable>
+          </View>
+
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+
+          <Pressable style={styles.button} onPress={handleSignup} testID="signupButton">
+            <Text style={styles.buttonText}>{isLoading ? 'Signing up...' : 'Sign Up'}</Text>
+          </Pressable>
+
+          <Pressable
+            style={styles.signinLink}
+            onPress={() => router.push('/signin')}
+            testID="signinLink">
+            <Text style={styles.signinText}>
+              Already have an account? <Text style={styles.signupLink}>Sign In</Text>
+            </Text>
+          </Pressable>
+        </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+    flex: 1,
+    backgroundColor: Colors.background,
+    padding: 24,
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 32,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: Colors.textPrimary,
+    marginTop: 8,
+    marginBottom: 8,
+  },
+  label: {
+    fontSize: 16,
+    color: Colors.textMuted,
+    marginBottom: 8,
+    marginLeft: 2,
+  },
+  input: {
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 16,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  inputWithIconContainer: {
+    backgroundColor: Colors.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 8,
+    marginBottom: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    color: Colors.textSecondary,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  inputWithIcon: {
+    flex: 1,
+    color: Colors.textSecondary,
+  },
+  showPasswordBtn: {
+    padding: 4,
+    marginLeft: 2,
+  },
+  button: {
+    backgroundColor: Colors.primary,
+    paddingVertical: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 16,
+    elevation: 2,
+  },
+  buttonText: {
+    color: Colors.textInverse,
+    fontWeight: 'bold',
+    fontSize: 18,
+    letterSpacing: 1,
+  },
+  error: {
+    color: Colors.error,
+    marginBottom: 8,
+    fontSize: 15,
+  },
+  signinLink: {
+    alignItems: 'center',
+    marginTop: 8,
+    color: Colors.primary,
+  },
+  signinText: {
+    fontSize: 15,
+  },
+  signupLink: {
+    color: Colors.primary,
+    fontWeight: 'bold',
+  },
+  switchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+  },
+  switchLabel: {
+    marginTop: 10,
+    marginBottom: 6,
+    fontSize: 16,
+    color: Colors.textMuted,
+  },
+});
+
+export default SignupScreen;
