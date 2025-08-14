@@ -56,14 +56,14 @@ const SigninScreen = ({ onLogin }) => {
         throw new Error('User not found');
       }
 
-      const { name, isPharmacist } = userSnap.data();
+      const { name } = userSnap.data();
       const userId = user.uid;
 
       await AsyncStorage.setItem('name', name);
-      await AsyncStorage.setItem('isPharmacist', isPharmacist);
+      // await AsyncStorage.setItem('isPharmacist', isPharmacist);
       await AsyncStorage.setItem('userId', userId);
 
-      router.replace('/(tabs)');
+      router.replace('/(stack)');
       setError('');
     } catch (e) {
       setIsLoading(false);

@@ -47,7 +47,7 @@ export default function DashboardScreen() {
 
       <View style={styles.container}>
         <View style={styles.actionsContainer}>
-          <TouchableOpacity style={styles.actionButton} onPress={() => router.push('/drug-search')}>
+          <TouchableOpacity style={styles.actionButton} onPress={() => router.push('/search')}>
             <FontAwesome5 name="search" size={24} color={Colors.primary} />
             <Text style={styles.actionText}>Search Drugs</Text>
           </TouchableOpacity>

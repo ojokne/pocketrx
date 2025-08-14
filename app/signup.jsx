@@ -62,7 +62,7 @@ const SignupScreen = ({ onSignup }) => {
       });
 
       await AsyncStorage.setItem('name', name);
-      await AsyncStorage.setItem('isPharmacist', isPharmacist);
+      // await AsyncStorage.setItem('isPharmacist', isPharmacist);
       await AsyncStorage.setItem('userId', userId);
 
       setError('');
