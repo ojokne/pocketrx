@@ -33,7 +33,7 @@ const DrugSearchScreen = () => {
 
     try {
       const response = await fetch(
-        `http://192.168.59.150:3000/query?drug=${encodeURIComponent(query.trim())}`,
+        `${process.env.EXPO_PUBLIC_API}/query?drug=${encodeURIComponent(query.trim())}`,
       );
 
       if (!response.ok) {
